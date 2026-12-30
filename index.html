@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+     <link rel="stylesheet" href="catatan.css">
+    <title>catatan</title>
+</head>
+<body>
+    <header class="navbar">
+        <h1 id="logo"><i class="fa-solid fa-book"></i> Catatan Harian</h1>
+    </header>
+
+    <main class="expense-layout">
+        <section class="panel form-panel" aria-labelledby="form-title">
+            <h2 id="form-title">Tambah Pengeluaran</h2>
+            <form id="expense-form">
+                <div class="form-field">
+                    <label for="expense-name">Nama Pengeluaran</label>
+                    <input id="expense-name" name="name" type="text" placeholder="Contoh: Makan Siang" maxlength="80" required>
+                </div>
+                <div class="form-field">
+                    <label for="expense-amount">Nominal / Harga (Rp)</label>
+                    <input id="expense-amount" name="amount" type="number" placeholder="Contoh: 25000" min="1" step="1" required>
+                </div>
+                <button class="save-button" type="submit"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Simpan Data</button>
+                <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="panel list-panel" aria-labelledby="list-title">
+            <h2 id="list-title">Daftar Pengeluaran</h2>
+            <ul id="expense-list" class="expense-list" aria-live="polite"></ul>
+            <p id="empty-message" class="empty-message">Belum ada pengeluaran yang dicatat.</p>
+            <p id="total-amount" class="total-amount" hidden></p>
+        </section>
+    </main>
+
+<script src="catatan.js"></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+:root {
+    color-scheme: light;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #172033;
+    background: #f4f6f8;
+    font-synthesis: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.navbar {
+    background-color: blanchedalmond;
+    padding: 16px max(24px, calc((100% - 1440px) / 2));
+    box-shadow: 0 2px 8px rgb(23 32 51 / 8%);
+}
+
+#logo {
+    margin: 0;
+    color: blue;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.expense-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.9fr) minmax(360px, 1.1fr);
+    align-items: start;
+    gap: 36px;
+    width: min(1440px, calc(100% - 48px));
+    margin: 32px auto;
+}
+
+.panel {
+    min-width: 0;
+    padding: 32px 36px;
+    border: 1px solid blue;
+    border-radius: 15px;
+    background: blanchedalmond;
+    box-shadow: 0 7px 20px rgb(23 32 51 / 6%);
+}
+
+.panel h2 {
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid blue;
+    color: #234b8b;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 30px;
+}
+
+.form-field {
+    margin-bottom: 20px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 9px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.form-field input {
+    width: 100%;
+    min-height: 54px;
+    padding: 12px 15px;
+    border: 1px solid blue;
+    border-radius: 9px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-size: 17px;
+}
+
+.form-field input:focus {
+    border-color: #315fa8;
+    outline: 3px solid rgb(49 95 168 / 16%);
+}
+
+.save-button {
+    display: flex;
+    width: 100%;
+    min-height: 58px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+    border: 0;
+    border-radius: 9px;
+    background: #234b8b;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 19px;
+    font-weight: 700;
+    transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.save-button:hover {
+    background: #193b71;
+}
+
+.save-button:active {
+    transform: translateY(1px);
+}
+
+.form-message {
+    min-height: 20px;
+    margin: 12px 0 0;
+    color: #687386;
+    font-size: 14px;
+}
+
+.form-message.is-error {
+    color: #a12626;
+}
+
+.form-message:empty {
+    display: none;
+}
+
+.expense-list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.expense-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 0;
+    border-bottom: 1px solid black;
+}
+
+.expense-details {
+    min-width: 0;
+}
+
+.expense-name {
+    overflow-wrap: anywhere;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.expense-date {
+    margin-top: 5px;
+    color: #687386;
+    font-size: 13px;
+}
+
+.expense-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 12px;
+}
+
+.expense-price {
+    color: #234b8b;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.delete-button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #e1e4e9;
+    border-radius: 8px;
+    background: #fff;
+    color: #a12626;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background: #fff1f1;
+}
+
+.empty-message {
+    margin: 0;
+    padding: 12px 0 4px;
+    color: #687386;
+}
+
+.total-amount {
+    margin: 18px 0 0;
+    padding-top: 16px;
+    border-top: 2px solid blue;
+    color: #172033;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: right;
+}
+
+@media (max-width: 760px) {
+    .expense-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        width: min(100% - 32px, 600px);
+        margin: 22px auto;
+    }
+
+    .panel {
+        padding: 25px 22px;
+    }
+
+    .panel h2 {
+        font-size: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
